@@ -1,0 +1,50 @@
+// Generated for: spectre
+// Generated on: Dec 13 11:47:33 2024
+// Design library name: ECE422_HW5
+// Design cell name: Project_2_CMOS
+// Design view name: schematic
+simulator lang=spectre
+global 0
+parameters V vcm=0.9
+include "/nfs/guille/arun/PDK/Cadence/gpdk045/gpdk045_v_6_0/gpdk045/../models/spectre/gpdk045.scs" section=mc
+include "/nfs/guille/arun/PDK/Cadence/gpdk180/gpdk180_v3.3/models/spectre/gpdk.scs" section=stat
+
+// Library name: ECE422_HW3_HUGO
+// Cell name: Project_2_hugo
+// View name: schematic
+C2 (Vo 0) capacitor c=4p
+C0 (net14 Vo) capacitor c=10f
+V4 (Vb 0) vsource dc=-200m type=dc
+V7 (Vin\+ 0) vsource dc=0 mag=500.0m phase=180 type=dc
+V2 (Vss 0) vsource dc=-900m type=dc
+V1 (Vdd 0) vsource dc=900.0m type=dc
+V0 (Vin 0) vsource dc=0 mag=500.0m phase=0 type=dc
+R0 (net10 net14) resistor r=10K
+NM4 (net10 Vin\+ net3 net3) nmos1 w=(2.5u) l=250n as=1.5p ad=1.5p ps=6.2u \
+        pd=6.2u m=(1)*(1)
+NM2 (Vo Vb Vss Vss) nmos1 w=(400n) l=1u as=440f ad=440f ps=2.8u pd=2.8u \
+        m=(1)*(1)
+NM1 (net3 Vb Vss Vss) nmos1 w=(2.5u) l=250n as=1.5p ad=1.5p ps=6.2u \
+        pd=6.2u m=(1)*(1)
+NM0 (net5 Vin net3 net3) nmos1 w=(2.5u) l=250n as=1.5p ad=1.5p ps=6.2u \
+        pd=6.2u m=(1)*(1)
+PM2 (net5 net5 Vdd Vdd) pmos1 w=(2.5u) l=250n as=1.5p ad=1.5p ps=6.2u \
+        pd=6.2u m=(1)*(1)
+PM1 (Vo net10 Vdd Vdd) pmos1 w=(400n) l=360n as=440f ad=440f ps=2.8u \
+        pd=2.8u m=(1)*(1)
+PM0 (net10 net5 Vdd Vdd) pmos1 w=(2.5u) l=250n as=1.5p ad=1.5p ps=6.2u \
+        pd=6.2u m=(1)*(1)
+simulatorOptions options reltol=1e-3 vabstol=1e-6 iabstol=1e-12 temp=27 \
+    tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 maxnotes=5 maxwarns=5 \
+    digits=5 cols=80 pivrel=1e-3 sensfile="../psf/sens.output" \
+    checklimitdest=psf 
+dcOp dc write="spectre.dc" maxiters=150 maxsteps=10000 annotate=status
+dcOpInfo info what=oppoint where=rawfile
+ac ac start=1 stop=1G dec=10 annotate=status 
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts where=rawfile
+saveOptions options save=allpub
